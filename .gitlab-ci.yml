@@ -7,6 +7,8 @@ include:
       - "/includes/include.drupalci.workflows.yml"
 
 variables:
+  # For now, build and test with PHP 8.5.
+  _TARGET_PHP: "8.5"
   OPT_IN_TEST_NEXT_MAJOR: 1
   OPT_IN_TEST_MAX_PHP: 1
   COMPOSER_FLAGS: "--no-strict-lock"
