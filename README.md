@@ -52,3 +52,7 @@ them, and are left uninstalled by the recipe:
 - [Display Builder AI](https://www.drupal.org/project/display_builder_ai)
 - [AI Penpot](https://www.drupal.org/project/ai_penpot)
 - [AI Playwright](https://www.drupal.org/project/ai_playwright)
+
+## Sponsor
+
+This project is free and open source. If it helps your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps the Webship projects working with every new Drupal release.
