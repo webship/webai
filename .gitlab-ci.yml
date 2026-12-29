@@ -7,8 +7,12 @@ include:
       - "/includes/include.drupalci.workflows.yml"
 
 variables:
-  # For now, build and test with PHP 8.5.
-  _TARGET_PHP: "8.5"
+  # Build and test with Drupal 12 (set in the composer job below) and PHP 8.6.
+  _TARGET_PHP: "8.6"
+  # Drupal 11.5 too, on every pipeline, as a job that must pass.
+  OPT_IN_TEST_PREVIOUS_MINOR: 1
+  _AUTORUN_PREVIOUS_MINOR: "all"
+  CORE_PREVIOUS_MINOR: "~11.5.0"
   OPT_IN_TEST_NEXT_MAJOR: 1
   OPT_IN_TEST_MAX_PHP: 1
   COMPOSER_FLAGS: "--no-strict-lock"
@@ -17,7 +21,12 @@ variables:
 # Override the default composer job to use development versions.
 composer:
   variables:
-    DRUPAL_CORE: $CORE_SUPPORTED
+    # The CI templates give the composer job their stable core (11.5): build Drupal 12.
+    DRUPAL_CORE: "^12"
+    # Modules without a Drupal 12 release yet: the Drupal Lenient Composer plugin lets them in.
+    _LENIENT_ALLOW_LIST: "ai_content_suggestions,ai_logging,ai_provider_anthropic,ai_provider_huggingface,ai_provider_ollama,display_builder_tools,key,tool,tool_ai_connector"
+    # Their Drupal 12 patches from webship/patches (see .gitlab-ci/).
+    _COMPOSER_PATCHES_FILE: ".gitlab-ci/patches-drupal-12.json"
     IGNORE_PROJECT_DRUPAL_CORE_VERSION: 0
 
 cspell:
