@@ -45,5 +45,16 @@
   "suggest": {
     "drupal/ai_provider_mistral": "Mistral provider. Not required: its partitech/php-mistral library needs Symfony 6 or 7, and Drupal 12 uses Symfony 8.",
     "drupal/ai_provider_xai": "xAI (Grok) provider. Not required: its grok-php/client library needs Guzzle 7, and Drupal 12 uses Guzzle 8."
+  },
+  "require-dev": {
+    "cweagans/composer-patches": "^2",
+    "webship/patches": "~12.0"
+  },
+  "config": {
+    "allow-plugins": {
+      "cweagans/composer-patches": true,
+      "oomphinc/composer-installers-extender": false,
+      "webship/patches": true
+    }
   }
 }
